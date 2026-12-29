@@ -406,12 +406,13 @@ fn trace(options: Options) -> io::Result<i32> {
         }
         tracer.run(&port)
     });
-    if traced.is_err() {
+    if let Err(error) = traced {
+        // Don't wait for it: its threads may be stopped until we exit and release them.
         unsafe { libc::kill(pid, libc::SIGKILL) };
+        return Err(error);
     }
     let mut status = 0;
     unsafe { libc::waitpid(pid, &mut status, 0) };
-    traced?;
     if libc::WIFSIGNALED(status) {
         let signal = libc::WTERMSIG(status);
         tracer.print(pid, &format!("+++ killed by {} +++", format_signal(signal)))?;

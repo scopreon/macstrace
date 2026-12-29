@@ -144,6 +144,8 @@ the signal number if the program was killed.
 | `src/syscalls.rs` | Formatting of arguments, results and errors |
 | `src/syscalls.txt` | The syscall table |
 
+To learn it step by step, with exercises, see the course in [learning/](learning/README.md).
+
 ## Testing
 
     make test        # trace the programs in test/ and check the output
