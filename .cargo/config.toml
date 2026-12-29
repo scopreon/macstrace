@@ -1,0 +1,3 @@
+# Debugging another process needs an entitlement, so sign before running.
+[target.aarch64-apple-darwin]
+runner = "./sign-and-run.sh"

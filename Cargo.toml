@@ -1,0 +1,9 @@
+[package]
+name = "macstrace"
+version = "0.1.0"
+edition = "2024"
+description = "strace for macOS on Apple Silicon"
+
+[dependencies]
+libc = "0.2"
+mach2 = "0.8"
